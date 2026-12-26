@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7A1C32" />
+  <title>شِلّتنا — مكاننا الخاص</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-ivory: #FAF6F0;
+      --bg-cream: #F3ECE2;
+      --burgundy: #7A1C32;
+      --burgundy-dark: #5C1324;
+      --burgundy-soft: #F4E6E9;
+      --ink: #201A19;
+      --muted: #6E605B;
+      --border-warm: #E7DDD1;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-ivory);
+      color: var(--ink);
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Apple Color Emoji', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .paper-bg {
+      background-color: var(--bg-ivory);
+      background-image: radial-gradient(rgba(122, 28, 50, 0.045) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    img.apple-emoji {
+      width: 1.22em;
+      height: 1.22em;
+      display: inline-block;
+      vertical-align: -0.22em;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+    }
+    .emoji-lg img.apple-emoji { width: 1.65em; height: 1.65em; vertical-align: middle; }
+    .emoji-xl img.apple-emoji { width: 2.2em; height: 2.2em; vertical-align: middle; }
+    .emoji-sm img.apple-emoji { width: 1.05em; height: 1.05em; vertical-align: -0.18em; }
+
+    .washi-tape {
+      position: absolute;
+      width: 22px;
+      height: 7px;
+      background: rgba(235, 224, 206, 0.88);
+      border: 1px solid rgba(180, 162, 138, 0.35);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .washi-top-right { top: -3px; right: -5px; transform: rotate(35deg); }
+    .washi-bottom-left { bottom: -3px; left: -5px; transform: rotate(35deg); }
+
+    .polaroid {
+      background: #FFFFFF;
+      padding: 8px 8px 12px 8px;
+      border-radius: 16px;
+      border: 1px solid var(--border-warm);
+      box-shadow: 0 8px 22px rgba(32, 26, 25, 0.08);
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+    }
+    .polaroid-tilt-left { transform: rotate(-1.3deg); }
+    .polaroid-tilt-right { transform: rotate(1.2deg); }
+    .polaroid:hover { transform: rotate(0deg) translateY(-2px); box-shadow: 0 12px 26px rgba(32, 26, 25, 0.12); }
+
+    /* Mobile bottom floating pill nav */
+    .floating-nav {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 420px;
+      background: var(--burgundy);
+      border-radius: 999px;
+      padding: 10px 18px;
+      box-shadow: 0 14px 32px rgba(122, 28, 50, 0.34);
+      z-index: 40;
+    }
+    .nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: rgba(255, 255, 255, 0.68);
+      transition: all 0.2s ease;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .nav-btn.active { color: #FFFFFF; background: rgba(255, 255, 255, 0.16); }
+    .nav-dot { width: 5px; height: 5px; border-radius: 999px; background: #FFFFFF; opacity: 0; transition: opacity 0.2s ease; }
+    .nav-btn.active .nav-dot { opacity: 1; }
+
+    /* Desktop sidebar nav button */
+    .side-nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--ink);
+      transition: all 0.18s ease;
+    }
+    .side-nav-btn:hover { background: #F3ECE2; }
+    .side-nav-btn.active { background: var(--burgundy); color: #FFFFFF; box-shadow: 0 8px 20px rgba(122, 28, 50, 0.22); }
+
+    @keyframes wavePulse { 0%, 100% { transform: scaleY(0.5); opacity: 0.65; } 50% { transform: scaleY(1); opacity: 1; } }
+    .wave-bar { width: 3px; border-radius: 99px; background: currentColor; }
+    .playing .wave-bar { animation: wavePulse 0.9s infinite ease-in-out; }
+
+    @keyframes shakeX { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+    .shake { animation: shakeX 0.38s ease; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-up { animation: fadeUp 0.22s ease forwards; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .toast-banner {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #201A19;
+      color: #FAF6F0;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      max-width: 92%;
+      text-align: center;
+    }
+    .toast-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(32, 26, 25, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 70;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
+    }
+    .modal-sheet {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-warm);
+      border-radius: 26px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(32, 26, 25, 0.24);
+      animation: fadeUp 0.22s ease;
+    }
+  </style>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#7A1C32" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="شِلّتنا" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+</head>
+<body class="paper-bg">
+
+  <div id="toast" class="toast-banner"></div>
+
+  <!-- ========== LOCK SCREEN (SECRET GATE) ========== -->
+  <div id="lock-screen" class="min-h-screen flex flex-col justify-between px-6 py-10 max-w-md mx-auto">
+    <div class="flex items-center justify-between text-xs font-bold text-[#6E605B]">
+      <span class="bg-white/90 border border-[#E7DDD1] px-3 py-1 rounded-full">خاص بـ 4 فقط <span data-em="🔒"></span></span>
+      <span>شِلّتنا 3-D</span>
+    </div>
+
+    <div class="my-auto text-center space-y-6">
+      <div class="mx-auto w-24 h-24 rounded-[28px] overflow-hidden shadow-xl rotate-[-3deg] relative border-2 border-white">
+        <div class="washi-tape washi-top-right"></div>
+        <img src="assets/logo.jpg" alt="شعار شِلّتنا" class="w-full h-full object-cover" />
+      </div>
+
+      <div class="space-y-2">
+        <h1 class="text-4xl font-black tracking-tight text-[#201A19]">شِلّتنا</h1>
+        <p class="text-sm font-medium text-[#6E605B]">أدخل الرمز السري لفتح المساحة الخاصة</p>
+      </div>
+
+      <form id="lock-form" class="bg-white border border-[#E7DDD1] rounded-3xl p-5 shadow-sm space-y-4 text-right">
+        <label for="secret-input" class="block text-xs font-bold text-[#6E605B]">الرمز السري</label>
+        <input
+          id="secret-input"
+          type="password"
+          placeholder="••••••••"
+          autocomplete="off"
+          class="w-full rounded-2xl bg-[#FAF6F0] border border-[#E7DDD1] px-4 py-3.5 text-center text-lg font-bold tracking-widest text-[#201A19] focus:outline-none focus:border-[#7A1C32] transition"
+        />
+        <p id="lock-error" class="hidden text-xs font-bold text-[#7A1C32] text-center">الرمز غلط! جرّب مرة ثانية <span data-em="👀"></span></p>
+        <button
+          type="submit"
+          class="w-full rounded-2xl bg-[#7A1C32] hover:bg-[#5C1324] active:scale-[0.98] text-white font-extrabold py-3.5 text-base shadow-md transition"
+        >
+          فتح «شِلّتنا» <span data-em="🔓"></span>
+        </button>
+      </form>
+    </div>
+
+    <div class="text-center text-xs text-[#8C7B75] font-medium">
+      الرمز السري الحالي: <code id="hint-code" class="bg-white border border-[#E7DDD1] px-2 py-0.5 rounded-lg text-[#7A1C32] font-bold">raed1980</code>
+    </div>
+  </div>
+
+  <!-- ========== ACCOUNT PICKER ========== -->
+  <div id="picker-screen" class="hidden min-h-screen flex flex-col justify-between px-6 py-10 max-w-2xl mx-auto">
+    <div class="flex items-center justify-between">
+      <button id="back-to-lock-btn" class="text-xs font-bold text-[#6E605B] bg-white border border-[#E7DDD1] px-3 py-1.5 rounded-full hover:border-[#7A1C32] transition">
+        قفل التطبيق <span data-em="🔒"></span>
+      </button>
+      <div class="flex items-center gap-2">
+        <img src="assets/logo.jpg" alt="شعار شِلّتنا" class="w-8 h-8 rounded-xl object-cover shadow-sm" />
+        <span class="text-xl font-black text-[#7A1C32]">شِلّتنا</span>
+      </div>
+    </div>
+
+    <div class="my-auto space-y-6">
+      <div class="text-center space-y-1.5">
+        <h2 class="text-2xl md:text-3xl font-black text-[#201A19]">مين اللي داخل الحين؟</h2>
+        <p class="text-sm text-[#6E605B]">اختار حسابك وأدخل رمزك الشخصي للدخول (لا يمكن لأحد فتح حساب غيره)</p>
+      </div>
+      <div id="picker-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+    </div>
+
+    <p class="text-center text-xs text-[#8C7B75] font-medium">
+      مناسب للجوال والتابلت والكمبيوتر • جميع الإيموجيات بنمط آيفون <span data-em="✨"></span>
+    </p>
+  </div>
+
+  <!-- ========== MAIN APP (RESPONSIVE: MOBILE STACK + DESKTOP 2-COLUMN) ========== -->
+  <div id="main-app" class="hidden min-h-screen md:flex md:max-w-6xl md:mx-auto md:gap-5 md:p-5">
+
+    <!-- DESKTOP SIDEBAR (visible md+) -->
+    <aside class="hidden md:flex md:flex-col md:w-72 lg:w-80 shrink-0 bg-white border border-[#E7DDD1] rounded-3xl p-5 shadow-sm h-[calc(100vh-2.5rem)] sticky top-5 justify-between">
+      <div class="space-y-5 overflow-y-auto no-scrollbar">
+        <!-- Brand -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <img src="assets/logo.jpg" alt="شعار شِلّتنا" class="w-10 h-10 rounded-2xl object-cover shadow-sm border border-[#E7DDD1]" />
+            <div>
+              <h1 class="text-xl font-black text-[#201A19] leading-none">شِلّتنا</h1>
+              <span class="text-[11px] font-bold text-[#6E605B]">4 أعضاء فقط</span>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1 bg-[#FAF6F0] border border-[#E7DDD1] px-2.5 py-1 rounded-full text-xs font-extrabold text-[#7A1C32]">
+            <span data-em="🔥"></span><span id="desktop-streak-count">0</span>
+          </span>
+        </div>
+
+        <!-- Mood strip in sidebar -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-[#6E605B]">حالة الشلّة</div>
+          <div id="mood-strip-desktop" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="space-y-1.5 pt-2 border-t border-[#E7DDD1]">
+          <button data-tab="chat" class="side-nav-btn active">
+            <span data-em="💬"></span><span>الدردشة</span>
+          </button>
+          <button data-tab="reels" class="side-nav-btn">
+            <span data-em="🎬"></span><span>مكتبة الريلز</span>
+          </button>
+          <button data-tab="hub" class="side-nav-btn">
+            <span data-em="🎲"></span><span>الألعاب والأرشيف</span>
+          </button>
+          <button data-tab="profile" class="side-nav-btn">
+            <span data-em="⚙️"></span><span>الإعدادات وحسابي</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-4 border-t border-[#E7DDD1]">
+        <button id="desktop-ig-share-btn" class="w-full bg-[#7A1C32] hover:bg-[#5C1324] text-white font-extrabold py-2.5 rounded-2xl text-sm shadow-sm transition">
+          مشاركة ريل من إنستا <span data-em="📲"></span>
+        </button>
+        <button id="desktop-lock-btn" class="w-full bg-[#FAF6F0] border border-[#E7DDD1] hover:border-[#7A1C32] text-[#201A19] font-bold py-2 rounded-2xl text-xs transition">
+          قفل التطبيق <span data-em="🔒"></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTENT AREA (Mobile + Desktop) -->
+    <div class="flex-1 min-w-0 flex flex-col pb-28 md:pb-6">
+
+      <!-- MOBILE HEADER (hidden md+) -->
+      <header class="md:hidden sticky top-0 z-30 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#E7DDD1] px-4 pt-4 pb-3">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <img src="assets/logo.jpg" alt="شعار شِلّتنا" class="w-9 h-9 rounded-2xl object-cover shadow-sm border border-[#E7DDD1]" />
+            <h1 class="text-2xl font-black text-[#201A19] tracking-tight">شِلّتنا</h1>
+            <span class="inline-flex items-center gap-1 bg-white border border-[#E7DDD1] px-2.5 py-0.5 rounded-full text-xs font-extrabold text-[#7A1C32] shadow-sm">
+              <span data-em="🔥"></span><span id="mobile-streak-count">0</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="mobile-ig-share-btn" class="inline-flex items-center gap-1 bg-[#7A1C32] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-sm active:scale-95 transition">
+              <span>مشاركة من إنستا</span>
+            </button>
+            <button id="mobile-lock-btn" title="قفل التطبيق" class="w-8 h-8 rounded-full bg-white border border-[#E7DDD1] flex items-center justify-center text-sm">
+              <span data-em="🔒"></span>
+            </button>
+          </div>
+        </div>
+        <div id="mood-strip-mobile" class="grid grid-cols-4 gap-2"></div>
+      </header>
+
+      <!-- MAIN VIEWS -->
+      <main class="px-4 md:px-0 pt-4 md:pt-0 space-y-4 w-full max-w-3xl mx-auto">
+
+        <!-- ===== TAB 1: CHAT ===== -->
+        <section id="tab-chat" class="space-y-3 fade-up md:bg-white md:border md:border-[#E7DDD1] md:rounded-3xl md:p-5 md:shadow-sm md:min-h-[calc(100vh-2.5rem)] md:flex md:flex-col">
+          <div class="flex items-center gap-2 bg-[#EFE7DC] p-1 rounded-2xl">
+            <button id="chat-mode-group" class="flex-1 py-2 text-xs md:text-sm font-extrabold rounded-xl transition">
+              قروب شِلّتنا <span data-em="👥"></span>
+            </button>
+            <button id="chat-mode-dm" class="flex-1 py-2 text-xs md:text-sm font-extrabold rounded-xl transition">
+              الخاص (1-لـ-1) <span data-em="💬"></span>
+            </button>
+          </div>
+
+          <div id="dm-selector" class="hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+          <div id="thread-header" class="flex items-center justify-between bg-white md:bg-[#FAF6F0] border border-[#E7DDD1] rounded-2xl px-3.5 py-2.5 shadow-sm md:shadow-none"></div>
+
+          <div id="messages-list" class="space-y-3 min-h-[280px] md:flex-1 md:overflow-y-auto md:px-1"></div>
+
+          <div id="reply-banner" class="hidden flex items-center justify-between bg-[#F4E6E9] border border-[#DFC0C7] rounded-2xl px-3 py-2 text-xs">
+            <div class="truncate">
+              <span class="font-extrabold text-[#7A1C32]">ترد على <span id="reply-author"></span>:</span>
+              <span id="reply-text" class="text-[#4E3D40] mr-1"></span>
+            </div>
+            <button id="cancel-reply-btn" class="text-[#7A1C32] font-black px-1.5">×</button>
+          </div>
+
+          <!-- Expanded Apple iPhone Emoji Picker Drawer -->
+          <div id="composer-emoji-drawer" class="hidden bg-white border border-[#E7DDD1] rounded-3xl p-3 shadow-lg space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div id="emoji-drawer-cats" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+              <button id="close-emoji-drawer" class="shrink-0 text-xs font-black text-[#6E605B] px-2.5 py-1 rounded-full bg-[#FAF6F0] border border-[#E7DDD1]">إغلاق</button>
+            </div>
+            <div id="emoji-drawer-grid" class="grid grid-cols-7 sm:grid-cols-9 md:grid-cols-11 gap-1 max-h-52 overflow-y-auto no-scrollbar"></div>
+          </div>
+
+          <form id="chat-form" class="bg-white md:bg-[#FAF6F0] border border-[#E7DDD1] rounded-3xl p-2 shadow-sm md:shadow-none flex items-center gap-1.5">
+            <button type="button" id="composer-emoji-btn" title="إيموجيات الآيفون" class="w-9 h-9 rounded-full bg-[#FAF6F0] md:bg-white border border-[#E7DDD1] flex items-center justify-center hover:border-[#7A1C32] transition shrink-0">
+              <span data-em="😊"></span>
+            </button>
+            <button type="button" id="composer-reel-btn" title="مشاركة ريل" class="w-9 h-9 rounded-full bg-[#FAF6F0] md:bg-white border border-[#E7DDD1] flex items-center justify-center hover:border-[#7A1C32] transition shrink-0">
+              <span data-em="🎬"></span>
+            </button>
+            <button type="button" id="composer-voice-btn" title="صوتية سريعة" class="w-9 h-9 rounded-full bg-[#FAF6F0] md:bg-white border border-[#E7DDD1] flex items-center justify-center hover:border-[#7A1C32] transition shrink-0">
+              <span data-em="🎙️"></span>
+            </button>
+            <input
+              id="chat-input"
+              type="text"
+              placeholder="اكتب رسالة أو الصق أي إيموجي..."
+              class="flex-1 bg-transparent text-sm font-medium text-[#201A19] placeholder-[#9B8B85] focus:outline-none px-1 min-w-0"
+            />
+            <button type="submit" class="w-9 h-9 rounded-full bg-[#7A1C32] hover:bg-[#5C1324] text-white flex items-center justify-center transition shrink-0 active:scale-95">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+          </form>
+        </section>
+
+        <!-- ===== TAB 2: REELS VAULT ===== -->
+        <section id="tab-reels" class="hidden space-y-4 fade-up">
+          <div class="bg-[#F4E6E9] border border-[#DFC0C7] rounded-3xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="text-sm font-black text-[#7A1C32]">استقبال الريلز من إنستغرام <span data-em="📲"></span></div>
+              <div class="text-xs font-medium text-[#5A4248]">أي ريل يُشارك يروح مباشرة لمكتبة الريلز هنا وما يظهر أبداً داخل الدردشة!</div>
+            </div>
+            <button id="reels-ig-sim-btn" class="bg-[#7A1C32] text-white text-xs font-extrabold px-4 py-2.5 rounded-2xl shrink-0 hover:bg-[#5C1324] transition">جرّب المشاركة الآن</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="flex-1 relative">
+              <input id="reels-search" type="text" placeholder="دوّر في مكتبة الريلز..." class="w-full bg-white border border-[#E7DDD1] rounded-2xl py-2.5 pr-9 pl-3 text-sm font-medium focus:outline-none focus:border-[#7A1C32]" />
+              <span class="absolute right-3 top-2.5 text-sm opacity-75" data-em="🔍"></span>
+            </div>
+          </div>
+
+          <div id="reels-categories" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+          <div id="hall-of-fame-box"></div>
+
+          <div id="reels-feed" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ===== TAB 3: GAMES & ARCHIVE ===== -->
+        <section id="tab-hub" class="hidden space-y-4 fade-up">
+          <div class="bg-[#7A1C32] text-white rounded-3xl p-5 shadow-md space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-bold">ألعاب سريعة <span data-em="🎲"></span></span>
+              <div class="flex gap-1.5 text-[11px] font-bold">
+                <button data-game="would" class="game-mode-btn bg-white text-[#7A1C32] px-2.5 py-1 rounded-full">لو خيروك</button>
+                <button data-game="most" class="game-mode-btn bg-white/15 text-white px-2.5 py-1 rounded-full">مين أكثر</button>
+              </div>
+            </div>
+            <h3 class="text-xl font-black">زر ملل <span data-em="✨"></span></h3>
+            <div id="game-question-box" class="bg-white/12 border border-white/20 rounded-2xl p-4 text-sm font-bold leading-relaxed min-h-[78px] flex items-center">
+              اضغط الزر تحت وخلّي التطبيق يطلّع سؤال عشوائي للشلّة!
+            </div>
+            <button id="next-game-btn" class="w-full bg-white text-[#7A1C32] hover:bg-[#FAF6F0] font-extrabold py-2.5 rounded-2xl text-sm shadow-sm active:scale-[0.98] transition">
+              طلّع سؤال جديد <span data-em="🎲"></span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white border border-[#E7DDD1] rounded-3xl p-4 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-black text-[#201A19]">ملخص الأسبوع <span data-em="👑"></span></h3>
+                <span class="text-[11px] font-bold text-[#6E605B] bg-[#FAF6F0] px-2.5 py-1 rounded-full border border-[#E7DDD1]">نشاط الأربعة</span>
+              </div>
+              <div id="recap-bars" class="space-y-3"></div>
+            </div>
+
+            <div class="bg-white border border-[#E7DDD1] rounded-3xl p-4 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-black text-[#201A19]">أرشيف القفشات <span data-em="📌"></span></h3>
+                <span id="archive-count" class="text-xs font-bold text-[#7A1C32]">0 محفوظة</span>
+              </div>
+              <div id="archive-list" class="grid grid-cols-1 gap-2.5"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== TAB 4: PROFILE & SETTINGS ===== -->
+        <section id="tab-profile" class="hidden space-y-4 fade-up">
+          <div id="profile-hero" class="bg-white border border-[#E7DDD1] rounded-3xl p-5 shadow-sm text-center space-y-3"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white border border-[#E7DDD1] rounded-3xl p-4 shadow-sm space-y-4">
+              <h3 class="text-base font-black text-[#201A19]">إعدادات حسابي <span data-em="⚙️"></span></h3>
+
+              <div class="space-y-1.5">
+                <label for="settings-name-input" class="block text-xs font-bold text-[#6E605B]">اسمك في التطبيق</label>
+                <div class="flex gap-2">
+                  <input id="settings-name-input" type="text" maxlength="20" class="flex-1 bg-[#FAF6F0] border border-[#E7DDD1] rounded-2xl px-3.5 py-2.5 text-sm font-bold text-[#201A19] focus:outline-none focus:border-[#7A1C32]" />
+                  <button id="save-name-btn" class="bg-[#7A1C32] text-white font-bold px-4 py-2.5 rounded-2xl text-xs hover:bg-[#5C1324] transition">حفظ</button>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-[#6E605B]">الأفاتار</span>
+                  <button id="reset-avatar-btn" class="text-[11px] font-bold text-[#7A1C32] hover:underline">الرجوع للحرف</button>
+                </div>
+                <label class="flex items-center justify-center gap-2 w-full bg-[#FAF6F0] border border-dashed border-[#C7B8A6] rounded-2xl py-2.5 text-xs font-extrabold text-[#201A19] cursor-pointer hover:border-[#7A1C32] transition">
+                  <span data-em="🖼️"></span>
+                  <span>رفع صورة من جهازك</span>
+                  <input id="avatar-file-input" type="file" accept="image/*" class="hidden" />
+                </label>
+                <div class="text-[11px] font-bold text-[#6E605B] pt-1">أو اختار إيموجي آيفون كأفاتار:</div>
+                <div id="avatar-emoji-grid" class="grid grid-cols-6 gap-2"></div>
+              </div>
+
+              <div class="space-y-2">
+                <span class="block text-xs font-bold text-[#6E605B]">لون الهوية تبعك</span>
+                <div id="settings-color-grid" class="flex items-center gap-2.5 flex-wrap"></div>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="bg-white border border-[#E7DDD1] rounded-3xl p-4 shadow-sm space-y-3">
+                <h3 class="text-sm font-black text-[#201A19]">حالة المود تبعك الحين</h3>
+                <div id="profile-mood-grid" class="grid grid-cols-2 gap-2"></div>
+                <input id="profile-note-input" type="text" placeholder="اكتب ملاحظة قصيرة فوق صورتك..." class="w-full bg-[#FAF6F0] border border-[#E7DDD1] rounded-2xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-[#7A1C32]" />
+                <button id="save-note-btn" class="w-full bg-[#7A1C32] text-white font-bold py-2.5 rounded-2xl text-sm hover:bg-[#5C1324] transition">
+                  تحديث الملاحظة <span data-em="✅"></span>
+                </button>
+              </div>
+
+              <div class="bg-white border border-[#E7DDD1] rounded-3xl p-4 shadow-sm space-y-3">
+                <h3 class="text-sm font-black text-[#201A19]">إعدادات الموقع والأمان <span data-em="🔐"></span></h3>
+                <div class="flex gap-2">
+                  <input id="settings-code-input" type="text" placeholder="رمز الدخول الجديد..." class="flex-1 bg-[#FAF6F0] border border-[#E7DDD1] rounded-2xl px-3.5 py-2.5 text-sm font-bold text-[#201A19] focus:outline-none focus:border-[#7A1C32]" />
+                  <button id="save-code-btn" class="bg-[#201A19] text-white font-bold px-4 py-2.5 rounded-2xl text-xs hover:opacity-90 transition">تغيير</button>
+                </div>
+                <button id="clear-all-data-btn" class="w-full bg-[#FAF6F0] border border-[#E7DDD1] text-[#7A1C32] font-bold py-2 rounded-2xl text-xs hover:bg-[#F4E6E9] transition">
+                  تصفير جميع المحادثات والريلز <span data-em="🗑️"></span>
+                </button>
+              </div>
+
+              <div class="bg-white border border-[#E7DDD1] rounded-3xl p-4 shadow-sm space-y-3">
+                <h3 class="text-sm font-black text-[#201A19]">الرمز الشخصي لحسابي <span data-em="🔑"></span></h3>
+                <p class="text-[11px] font-medium text-[#6E605B]">هذا الرمز خاص فيك وحدك عشان ما حدا من الشلّة يقدر يفتح حسابك.</p>
+                <div class="flex gap-2">
+                  <input id="settings-my-pin-input" type="text" maxlength="16" placeholder="رمز حسابك الجديد..." class="flex-1 bg-[#FAF6F0] border border-[#E7DDD1] rounded-2xl px-3.5 py-2.5 text-sm font-bold text-[#201A19] focus:outline-none focus:border-[#7A1C32]" />
+                  <button id="save-my-pin-btn" class="bg-[#7A1C32] text-white font-bold px-4 py-2.5 rounded-2xl text-xs hover:bg-[#5C1324] transition">حفظ</button>
+                </div>
+                <div class="text-[11px] font-bold text-[#6E605B] pt-1">
+                  للتبديل لحساب آخر يجب <strong>تسجيل الخروج</strong> وإدخال رمزه الشخصي.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button id="profile-lock-btn" class="w-full bg-[#201A19] text-[#FAF6F0] font-extrabold py-3.5 rounded-2xl text-sm shadow-sm hover:opacity-90 transition">
+            تسجيل الخروج وقفل التطبيق <span data-em="🔒"></span>
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <!-- MOBILE FLOATING BURGUNDY PILL NAV (hidden md+) -->
+    <nav class="md:hidden floating-nav flex items-center justify-around">
+      <button data-tab="chat" class="nav-btn active" title="الشات">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <span class="nav-dot"></span>
+      </button>
+      <button data-tab="reels" class="nav-btn" title="الريلز">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"></rect><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+        <span class="nav-dot"></span>
+      </button>
+      <button data-tab="hub" class="nav-btn" title="الألعاب والأرشيف">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"></rect><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><circle cx="16" cy="11" r="1"></circle><circle cx="18" cy="13" r="1"></circle></svg>
+        <span class="nav-dot"></span>
+      </button>
+      <button data-tab="profile" class="nav-btn" title="الإعدادات">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <span class="nav-dot"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ========== MODAL: INSTAGRAM SHARE SHEET -> SHILLATNA RECEIVER ========== -->
+  <div id="share-target-modal" class="hidden modal-backdrop">
+    <div class="modal-sheet space-y-4">
+      <!-- Step 1: Share Sheet Picker -->
+      <div id="ig-step-1" class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-black text-[#201A19]">مشاركة من Instagram</span>
+            <span class="text-[10px] font-bold bg-[#EFE7DC] px-2 py-0.5 rounded-full text-[#6E605B]">محاكاة</span>
+          </div>
+          <button id="close-share-target-1" class="w-8 h-8 rounded-full bg-white border border-[#E7DDD1] font-black text-[#6E605B]">×</button>
+        </div>
+        <div class="bg-white border border-[#E7DDD1] rounded-2xl p-3 flex items-center gap-3">
+          <img id="ig-preview-thumb-1" src="assets/hangout.jpg" alt="" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-[#201A19]">ريل جاهز للمشاركة</div>
+            <div class="text-[11px] text-[#6E605B]">اختر تطبيق «شِلّتنا» بالأسفل لإرساله مباشرة بدون رابط!</div>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-[#6E605B]">المشاركة إلى تطبيق:</div>
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <button id="choose-shillatna-app" class="flex flex-col items-center gap-1.5 p-2 rounded-2xl bg-[#F4E6E9] border-2 border-[#7A1C32] shadow-sm active:scale-95 transition">
+              <img src="assets/logo.jpg" alt="شِلّتنا" class="w-12 h-12 rounded-2xl object-cover shadow" />
+              <span class="text-[11px] font-black text-[#7A1C32]">شِلّتنا</span>
+            </button>
+            <div class="flex flex-col items-center gap-1.5 p-2 opacity-45">
+              <div class="w-12 h-12 rounded-2xl bg-[#25D366]/20 flex items-center justify-center"><span class="emoji-lg" data-em="💬"></span></div>
+              <span class="text-[10px] font-bold">واتساب</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5 p-2 opacity-45">
+              <div class="w-12 h-12 rounded-2xl bg-[#0088CC]/20 flex items-center justify-center"><span class="emoji-lg" data-em="✈️"></span></div>
+              <span class="text-[10px] font-bold">تيليجرام</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5 p-2 opacity-45">
+              <div class="w-12 h-12 rounded-2xl bg-[#E7DDD1] flex items-center justify-center"><span class="emoji-lg" data-em="📋"></span></div>
+              <span class="text-[10px] font-bold">نسخ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Shillatna Share Receiver -->
+      <form id="ig-step-2" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <img src="assets/logo.jpg" alt="شِلّتنا" class="w-7 h-7 rounded-xl object-cover" />
+            <h3 class="text-base font-black text-[#201A19]">مين تختار توصله الريل؟</h3>
+          </div>
+          <button type="button" id="close-share-target-2" class="w-8 h-8 rounded-full bg-white border border-[#E7DDD1] font-black text-[#6E605B]">×</button>
+        </div>
+
+        <div class="polaroid flex items-center gap-3 p-2.5">
+          <img id="ig-preview-thumb-2" src="assets/hangout.jpg" alt="" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <input id="ig-reel-title-input" type="text" required placeholder="اكتب عنوان للريل..." class="w-full text-xs font-extrabold text-[#201A19] bg-transparent border-b border-dashed border-[#DFC0C7] pb-1 focus:outline-none focus:border-[#7A1C32]" />
+            <div class="text-[10px] font-bold text-[#6E605B] mt-1">تم التعرف تلقائياً: Instagram Reel • بدون رابط <span data-em="✨"></span></div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <span class="block text-xs font-bold text-[#6E605B]">اختر المستلم (تقدر تختار أكثر من واحد):</span>
+          <div id="share-recipients-list" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="flex items-center justify-between text-xs font-bold text-[#6E605B]">
+            <span>إضافة رسالة مع الريل؟ (اختياري)</span>
+            <input id="ig-with-msg-toggle" type="checkbox" checked class="w-4 h-4 accent-[#7A1C32]" />
+          </label>
+          <input id="ig-msg-input" type="text" placeholder="اكتب رسالتك أو خلّيه فاضي..." class="w-full bg-white border border-[#E7DDD1] rounded-2xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-[#7A1C32]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <select id="ig-cat-input" class="bg-white border border-[#E7DDD1] rounded-2xl px-3 py-2.5 text-xs font-bold focus:outline-none focus:border-[#7A1C32]">
+            <option value="ضحك">تصنيف: ضحك</option>
+            <option value="ميمز">تصنيف: ميمز</option>
+            <option value="سوالف">تصنيف: سوالف</option>
+            <option value="سهرة">تصنيف: سهرة</option>
+          </select>
+          <label class="flex items-center justify-between bg-white border border-[#E7DDD1] rounded-2xl px-3 py-2 cursor-pointer text-xs font-extrabold">
+            <span>ريل سري <span data-em="🕵️"></span></span>
+            <input id="ig-anon-input" type="checkbox" class="w-4 h-4 accent-[#7A1C32]" />
+          </label>
+        </div>
+
+        <button type="submit" class="w-full bg-[#7A1C32] hover:bg-[#5C1324] text-white font-extrabold py-3.5 rounded-2xl text-sm shadow-md transition">
+          حفظ في مكتبة الريلز <span data-em="🚀"></span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: PERSONAL ACCOUNT PIN ========== -->
+  <div id="account-pin-modal" class="hidden modal-backdrop">
+    <div class="modal-sheet space-y-4">
+      <div class="flex items-center justify-between">
+        <div id="pin-modal-header" class="flex items-center gap-3"></div>
+        <button id="close-account-pin-modal" class="w-8 h-8 rounded-full bg-white border border-[#E7DDD1] font-black text-[#6E605B]">×</button>
+      </div>
+      <form id="account-pin-form" class="space-y-3">
+        <label for="account-pin-input" class="block text-xs font-bold text-[#6E605B]">أدخل الرمز الخاص بهذا الحساب</label>
+        <input
+          id="account-pin-input"
+          type="password"
+          autocomplete="off"
+          placeholder="••••"
+          class="w-full bg-white border border-[#E7DDD1] rounded-2xl px-4 py-3.5 text-center text-xl font-black tracking-widest text-[#201A19] focus:outline-none focus:border-[#7A1C32]"
+        />
+        <p id="account-pin-error" class="hidden text-xs font-bold text-[#7A1C32] text-center">الرمز الشخصي غير صحيح — هذا الحساب محمي <span data-em="🔒"></span></p>
+        <button type="submit" class="w-full bg-[#7A1C32] hover:bg-[#5C1324] text-white font-extrabold py-3 rounded-2xl text-sm shadow-sm transition">
+          دخول إلى الحساب <span data-em="🔓"></span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: MOOD / QUICK REACTIONS ========== -->
+  <div id="mood-modal" class="hidden modal-backdrop">
+    <div id="mood-modal-content" class="modal-sheet space-y-4"></div>
+  </div>
+
+  <script>
+    // ======== UNIVERSAL APPLE IPHONE EMOJI ENGINE ========
+    const APPLE_CDN = 'https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.2/img/apple/64/';
+
+    const APPLE_HEX_OVERRIDES = {
+      '❤️': '2764-fe0f', '🎙️': '1f399-fe0f', '⚙️': '2699-fe0f',
+      '🖼️': '1f5bc-fe0f', '🕵️': '1f575-fe0f', '✈️': '2708-fe0f',
+      '☕': '2615', '✨': '2728', '✅': '2705', '⚡': '26a1',
+      '☹️': '2639-fe0f', '☺️': '263a-fe0f', '✌️': '270c-fe0f',
+      '☀️': '2600-fe0f', '☁️': '2601-fe0f', '❣️': '2763-fe0f',
+      '♥️': '2665-fe0f', '✖️': '2716-fe0f', '‼️': '203c-fe0f',
+      '⁉️': '2049-fe0f', '⭐': '2b50', '❄️': '2744-fe0f',
+      '✔️': '2714-fe0f', '♻️': '267b-fe0f', '⚽': '26bd'
+    };
+
+    function charToAppleCode(ch) {
+      if (APPLE_HEX_OVERRIDES[ch]) return APPLE_HEX_OVERRIDES[ch];
+      const cps = Array.from(ch).map(c => c.codePointAt(0).toString(16).toLowerCase());
+      return cps.filter(cp => cp !== 'fe0e').join('-');
+    }
+
+    function appleEmoji(ch, extraClass = '') {
+      const code = charToAppleCode(ch);
+      const safeAlt = ch.replace(/"/g, '&quot;');
+      const fallbackNoFe0f = code.replace(/-fe0f/g, '');
+      return `<img class="apple-emoji ${extraClass}" src="${APPLE_CDN}${code}.png" alt="${safeAlt}" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='${APPLE_CDN}${fallbackNoFe0f}.png';}else{this.replaceWith(document.createTextNode(this.alt));}" />`;
+    }
+
+    let UNIVERSAL_EMOJI_RE;
+    try {
+      UNIVERSAL_EMOJI_RE = /\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*/gu;
+    } catch (_) {
+      UNIVERSAL_EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function renderTextWithAppleEmojis(str) {
+      return escapeHtml(str).replace(UNIVERSAL_EMOJI_RE, match => appleEmoji(match));
+    }
+
+    function hydrateStaticEmojis() {
+      document.querySelectorAll('[data-em]').forEach(el => {
+        el.innerHTML = appleEmoji(el.dataset.em);
+      });
+    }
+
+    // MASSIVELY EXPANDED APPLE IPHONE EMOJI PICKER (220+ emojis across 7 categories)
+    const EMOJI_PICKER_CATS = [
+      { id: 'faces', icon: '😂', items: ['😀','😃','😄','😁','😆','😅','😂','🤣','🥹','☺️','😊','😇','🙂','🙃','😉','😌','😍','🥰','😘','😗','😙','😚','😋','😛','😝','😜','🤪','🤨','🧐','🤓','😎','🥸','🤩','🥳','😏','😒','😞','😔','😟','😕','🙁','☹️','😣','😖','😫','😩','🥺','😢','😭','😤','😠','😡','🤬','🤯','😳','🥵','🥶','😱','😨','😰','😥','😓','🤗','🤔','🤭','🤫','🤥','😶','😐','😑','😬','🙄','😯','😦','😧','😮','😲','🥱','😴','🤤','😪','😵','🤐','🥴','🤢','🤮','🤧','😷','🤒','🤕','💀','☠️','🤡','👻','👽','🤖','😈','👿'] },
+      { id: 'hearts', icon: '❤️', items: ['❤️','🩷','🧡','💛','💚','💙','🩵','💜','🤎','🖤','🩶','🤍','💔','❤️‍🔥','❤️‍🩹','❣️','💕','💞','💓','💗','💖','💘','💝','💟','🔥','✨','⭐','🌟','💫','💥','💯','🫶','👀','⚡','💋','💬','💭','💤'] },
+      { id: 'hands', icon: '👍', items: ['👍','👎','👌','🤌','🤏','✌️','🤞','🫰','🤟','🤘','🤙','👈','👉','👆','👇','☝️','👋','🤚','🖐️','✋','🖖','👏','🙌','👐','🤲','🤝','🙏','💪','🫡','💅','✍️','🤳'] },
+      { id: 'food', icon: '☕', items: ['☕','🍵','🫖','🧋','🧃','🥤','🥛','🍹','🍕','🍔','🍟','🌭','🥪','🌮','🌯','🥙','🍝','🍜','🍣','🍤','🍿','🧂','🥨','🥐','🥯','🥞','🧇','🧀','🍦','🍧','🍨','🍩','🍪','🎂','🍰','🧁','🥧','🍫','🍬','🍭','🍓','🍒','🍑','🍉','🍇','🍈','🍊','🍋','🍌','🍍','🥭','🍎','🍏','🍐'] },
+      { id: 'animals', icon: '🐱', items: ['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼','🐻‍❄️','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🙈','🙉','🙊','🐔','🐧','🐦','🦆','🦅','🦉','🦇','🐺','🐴','🦄','🐝','🦋','🐌','🐞','🐢','🐍','🐙','🦑','🐬','🐳','🦈','🐊','🦒','🐘','🦘','🐈','🐕'] },
+      { id: 'vibe', icon: '🎬', items: ['🎬','🎥','📸','📷','🎧','🎤','🎙️','🎵','🎶','🎹','🎸','🥁','🎮','🕹️','🎲','🎯','🏆','🥇','🥈','🥉','⚽','🏀','🏈','⚾','🎾','🏐','🎱','🎳','🚗','🚕','✈️','🚀','🛸','🚲','⛵','🏖️','🏕️','🎡','🎢','🎭','🎨','📚','💻','📱'] },
+      { id: 'nature', icon: '🌹', items: ['🌹','🥀','🌺','🌻','🌼','🌷','🌸','💐','🍀','🌿','🌱','🌴','🌵','🎄','🌙','🌚','🌝','☀️','🌤️','⛅','☁️','🌧️','⛈️','🌩️','🌨️','❄️','☃️','💨','🌈','🌊','🔥','💧','🎉','🎊','🎁','🎈','🎀','💎','👑','💍','📌','📍','🔔','🔒','🔓','🔐','🔑','⚙️','🗑️'] }
+    ];
+
+    // ======== CLEAN EMPTY DEFAULT STATE (ZERO DEMO DATA) ========
+    const STORAGE_KEY = 'shillatna_clean_v5';
+    const IMG_CAFE = "assets/cafe.jpg";
+    const IMG_HANGOUT = "assets/hangout.jpg";
+
+    const COLOR_SWATCHES = ['#7A1C32', '#4E82A3', '#7E6BA8', '#C97B63', '#5F7A61', '#3E4C59', '#9A6324', '#A34E6C'];
+    const AVATAR_EMOJIS = ['😎', '🦋', '🐻', '🍓', '🎧', '🌸', '⚡', '🫶', '☕', '🎮', '🍿', '🌹'];
+
+    const MOOD_OPTIONS = [
+      { id: 'chill', emoji: '☕', label: 'مروّق', dnd: false },
+      { id: 'bored', emoji: '📱', label: 'زهقان ابعثولي ريلز', dnd: false },
+      { id: 'busy', emoji: '📚', label: 'مشغول', dnd: false },
+      { id: 'sleep', emoji: '😴', label: 'نايم', dnd: true }
+    ];
+
+    const QUICK_EMOJIS = ['😂', '🔥', '❤️', '☕', '😭', '👀'];
+    const REEL_CATEGORIES = ['الكل', 'ضحك', 'ميمز', 'سوالف', 'سهرة'];
+
+    const GAME_QUESTIONS = {
+      would: [
+        'لو خيروك: تعيش بدون ريلز شهر، ولا بدون قهوة شهر؟ ☕',
+        'لو خيروك: الكل يشوف آخر ريل حفظته، ولا آخر رسالة صوتية بعثتها؟ 😂',
+        'لو خيروك: تنقطع عن الشات أسبوع كامل، ولا ترد على كل رسالة بفويس 3 دقائق؟ 🎙️',
+        'لو خيروك: نسهر الليلة على فيلم رعب، ولا نحكي أقدم قفشات الشلّة؟ 🎬'
+      ],
+      most: [
+        'مين أكثر واحد فينا يبعث ريلز الساعة 2 الفجر؟ 🌙',
+        'مين أكثر واحد فينا يكتب "تم" ويختفي يومين؟ 👀',
+        'مين أكثر واحد فينا يضحك على أشياء ما تضحك؟ 😂',
+        'مين أكثر واحد فينا يحفظ ذكريات ومواقف قديمة؟ 📌'
+      ]
+    };
+
+    function createCleanState() {
+      return {
+        secretCode: 'raed1980',
+        activeUser: 'rashed',
+        activeTab: 'chat',
+        chatMode: 'group',
+        activeDmPeer: 'tala',
+        reelCategory: 'الكل',
+        gameMode: 'would',
+        currentGameIdx: 0,
+        globalStreak: 0,
+        members: {
+          rashed: { id: 'rashed', name: 'راشد', pin: '1980', color: '#7A1C32', avatarType: 'initial', avatarVal: '', mood: 'chill', note: '' },
+          odeh:   { id: 'odeh',   name: 'عوده', pin: '2041', color: '#4E82A3', avatarType: 'initial', avatarVal: '', mood: 'chill', note: '' },
+          reval:  { id: 'reval',  name: 'ريفال', pin: '3072', color: '#7E6BA8', avatarType: 'initial', avatarVal: '', mood: 'chill', note: '' },
+          tala:   { id: 'tala',   name: 'تالا', pin: '4095', color: '#C97B63', avatarType: 'initial', avatarVal: '', mood: 'chill', note: '' }
+        },
+        dmStreaks: {
+          'odeh-rashed': 0, 'rashed-reval': 0, 'rashed-tala': 0,
+          'odeh-reval': 0, 'odeh-tala': 0, 'reval-tala': 0
+        },
+        messages: {
+          group: [],
+          'odeh-rashed': [], 'rashed-reval': [], 'rashed-tala': [],
+          'odeh-reval': [], 'odeh-tala': [], 'reval-tala': []
+        },
+        reels: [],
+        archive: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.members && parsed.messages && parsed.reels) {
+            const defPins = { rashed: '1980', odeh: '2041', reval: '3072', tala: '4095' };
+            Object.keys(parsed.members).forEach(k => { if (!parsed.members[k].pin) parsed.members[k].pin = defPins[k] || '1234'; });
+            return parsed;
+          }
+        }
+      } catch (_) {}
+      return createCleanState();
+    }
+
+    function persistState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    let state = loadState();
+    let replyTo = null;
+    let reelSearch = '';
+    let playingVoiceId = null;
+    let voiceTimer = null;
+    let activeEmojiCat = 'faces';
+    let shareRecipients = ['group'];
+    let pendingIncomingShare = null;
+    let pendingLoginMemberId = null;
+
+    // ======== HELPERS ========
+    function getInitial(m) { return (m.name || '؟').trim().charAt(0); }
+    function renderAvatarContent(m, sizeClass = '') {
+      if (m.avatarType === 'photo' && m.avatarVal) return `<img src="${m.avatarVal}" alt="${escapeHtml(m.name)}" class="w-full h-full object-cover" />`;
+      if (m.avatarType === 'emoji' && m.avatarVal) return `<span class="${sizeClass}">${appleEmoji(m.avatarVal)}</span>`;
+      return escapeHtml(getInitial(m));
+    }
+    function getMoodObj(id) { return MOOD_OPTIONS.find(m => m.id === id) || MOOD_OPTIONS[0]; }
+    function dmKey(a, b) { return [a, b].sort().join('-'); }
+    function getCurrentThreadId() { return state.chatMode === 'group' ? 'group' : dmKey(state.activeUser, state.activeDmPeer); }
+    function getOtherMembers() { return Object.values(state.members).filter(m => m.id !== state.activeUser); }
+    function countReelReactions(r) { return Object.values(r.reactions || {}).reduce((a, b) => a + b.length, 0); }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.innerHTML = renderTextWithAppleEmojis(msg);
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    // ======== EMOJI PICKER DRAWER ========
+    function renderEmojiDrawer() {
+      const catsEl = document.getElementById('emoji-drawer-cats');
+      catsEl.innerHTML = EMOJI_PICKER_CATS.map(c => {
+        const active = c.id === activeEmojiCat;
+        return `<button type="button" data-ecat="${c.id}" class="shrink-0 px-2.5 py-1 rounded-full text-xs font-bold border transition ${active ? 'bg-[#F4E6E9] border-[#7A1C32] text-[#7A1C32]' : 'bg-[#FAF6F0] border-[#E7DDD1] text-[#6E605B]'}">${appleEmoji(c.icon)}</button>`;
+      }).join('');
+      catsEl.querySelectorAll('[data-ecat]').forEach(b => {
+        b.addEventListener('click', () => { activeEmojiCat = b.dataset.ecat; renderEmojiDrawer(); });
+      });
+
+      const cat = EMOJI_PICKER_CATS.find(c => c.id === activeEmojiCat) || EMOJI_PICKER_CATS[0];
+      const grid = document.getElementById('emoji-drawer-grid');
+      grid.innerHTML = cat.items.map(em => `
+        <button type="button" data-insert-em="${em}" class="h-9 rounded-xl hover:bg-[#FAF6F0] active:scale-90 flex items-center justify-center emoji-lg transition">${appleEmoji(em)}</button>
+      `).join('');
+      grid.querySelectorAll('[data-insert-em]').forEach(b => {
+        b.addEventListener('click', () => {
+          const input = document.getElementById('chat-input');
+          input.value += b.dataset.insertEm;
+          input.focus();
+        });
+      });
+    }
+
+    // ======== SHARE TARGET FLOW ========
+    function openShareTargetFlow(opts = {}) {
+      const modal = document.getElementById('share-target-modal');
+      const step1 = document.getElementById('ig-step-1');
+      const step2 = document.getElementById('ig-step-2');
+      const thumb = opts.img || (Math.random() > 0.5 ? IMG_HANGOUT : IMG_CAFE);
+      const title = opts.title || '';
+
+      document.getElementById('ig-preview-thumb-1').src = thumb;
+      document.getElementById('ig-preview-thumb-2').src = thumb;
+      document.getElementById('ig-reel-title-input').value = title;
+      pendingIncomingShare = { img: thumb, source: opts.source || 'Instagram Reel' };
+      shareRecipients = ['group'];
+      renderShareRecipients();
+
+      if (opts.skipStep1) { step1.classList.add('hidden'); step2.classList.remove('hidden'); }
+      else { step1.classList.remove('hidden'); step2.classList.add('hidden'); }
+      modal.classList.remove('hidden');
+    }
+
+    function renderShareRecipients() {
+      const list = document.getElementById('share-recipients-list');
+      const items = [
+        { id: 'group', name: 'قروب شِلّتنا', color: '#7A1C32', badge: '👥' },
+        ...getOtherMembers().map(m => ({ id: m.id, name: m.name, color: m.color, member: m }))
+      ];
+      list.innerHTML = items.map(it => {
+        const selected = shareRecipients.includes(it.id);
+        return `
+          <button type="button" data-share-rec="${it.id}" class="flex items-center gap-2 p-2.5 rounded-2xl border-2 text-xs font-extrabold transition ${selected ? 'text-white shadow-sm' : 'bg-white text-[#201A19] border-[#E7DDD1]'}" style="${selected ? `background:${it.color};border-color:${it.color}` : ''}">
+            ${it.member
+              ? `<span class="w-7 h-7 rounded-xl overflow-hidden flex items-center justify-center text-white font-black ${selected ? 'bg-white/25' : ''}" style="${selected ? '' : `background:${it.color}`}">${renderAvatarContent(it.member, 'emoji-sm')}</span>`
+              : `<span class="w-7 h-7 rounded-xl flex items-center justify-center ${selected ? 'bg-white/25' : 'bg-[#F4E6E9]'}">${appleEmoji(it.badge)}</span>`
+            }
+            <span class="truncate flex-1 text-right">${escapeHtml(it.name)}</span>
+            ${selected ? appleEmoji('✅', 'emoji-sm') : ''}
+          </button>
+        `;
+      }).join('');
+      list.querySelectorAll('[data-share-rec]').forEach(b => {
+        b.addEventListener('click', () => {
+          const id = b.dataset.shareRec;
+          if (shareRecipients.includes(id)) { if (shareRecipients.length > 1) shareRecipients = shareRecipients.filter(x => x !== id); }
+          else shareRecipients.push(id);
+          renderShareRecipients();
+        });
+      });
+    }
+
+    // ======== RENDER: PICKER ========
+    function renderPicker() {
+      const grid = document.getElementById('picker-grid');
+      grid.innerHTML = Object.values(state.members).map(m => {
+        const mood = getMoodObj(m.mood);
+        return `
+          <button data-pick="${m.id}" class="relative bg-white border-2 rounded-3xl p-5 flex flex-col items-center gap-2.5 shadow-sm hover:-translate-y-0.5 active:scale-95 transition" style="border-color:${m.color}40">
+            <div class="washi-tape washi-top-right"></div>
+            <div class="w-16 h-16 rounded-2xl overflow-hidden flex items-center justify-center text-white text-2xl font-black shadow-sm" style="background:${m.color}">
+              ${renderAvatarContent(m, 'emoji-xl')}
+            </div>
+            <div class="text-base font-black text-[#201A19]">${escapeHtml(m.name)}</div>
+            <div class="text-xs font-bold text-[#6E605B] bg-[#FAF6F0] px-2.5 py-0.5 rounded-full border border-[#E7DDD1]">
+              ${appleEmoji(mood.emoji)} ${mood.label}
+            </div>
+          </button>
+        `;
+      }).join('');
+      grid.querySelectorAll('[data-pick]').forEach(btn => {
+        btn.addEventListener('click', () => openAccountPinModal(btn.dataset.pick));
+      });
+    }
+
+    function openAccountPinModal(memberId) {
+      pendingLoginMemberId = memberId;
+      const m = state.members[memberId];
+      document.getElementById('pin-modal-header').innerHTML = `
+        <div class="w-11 h-11 rounded-2xl overflow-hidden flex items-center justify-center text-white text-xl font-black" style="background:${m.color}">${renderAvatarContent(m, 'emoji-lg')}</div>
+        <div>
+          <h3 class="text-base font-black text-[#201A19]">حساب ${escapeHtml(m.name)}</h3>
+          <p class="text-[11px] font-bold text-[#6E605B]">محمي برمز شخصي ${appleEmoji('🔒')}</p>
+        </div>
+      `;
+      document.getElementById('account-pin-input').value = '';
+      document.getElementById('account-pin-error').classList.add('hidden');
+      document.getElementById('account-pin-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('account-pin-input').focus(), 80);
+    }
+
+    // ======== RENDER: MOOD STRIPS (MOBILE + DESKTOP) ========
+    function renderMoodCardsHtml() {
+      return Object.values(state.members).map((m, idx) => {
+        const mood = getMoodObj(m.mood);
+        const isMe = m.id === state.activeUser;
+        const tilt = idx % 2 === 0 ? '-rotate-1' : 'rotate-1';
+        return `
+          <button data-member-card="${m.id}" class="relative ${tilt} hover:rotate-0 bg-white rounded-2xl p-1.5 border-2 shadow-sm flex flex-col items-center gap-1 transition active:scale-95" style="border-color:${m.color}">
+            <div class="washi-tape ${idx % 2 === 0 ? 'washi-top-right' : 'washi-bottom-left'}" style="width:16px;height:5px;"></div>
+            <div class="w-10 h-10 rounded-xl overflow-hidden flex items-center justify-center text-white font-black text-base" style="background:${m.color}">
+              ${renderAvatarContent(m, 'emoji-lg')}
+            </div>
+            <span class="absolute top-1 left-1 emoji-sm bg-white rounded-full w-4 h-4 flex items-center justify-center shadow-sm border border-[#E7DDD1]">${appleEmoji(mood.emoji)}</span>
+            <div class="flex items-center gap-1 text-[11px] font-extrabold text-[#201A19] truncate max-w-full">
+              <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${mood.dnd ? '#9B8B85' : '#22C55E'}"></span>
+              <span class="truncate">${escapeHtml(m.name)}${isMe ? ' •' : ''}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMoodStrip() {
+      document.getElementById('mobile-streak-count').textContent = state.globalStreak;
+      document.getElementById('desktop-streak-count').textContent = state.globalStreak;
+      const html = renderMoodCardsHtml();
+      const mob = document.getElementById('mood-strip-mobile');
+      const dsk = document.getElementById('mood-strip-desktop');
+      mob.innerHTML = html;
+      dsk.innerHTML = html;
+      [mob, dsk].forEach(c => c.querySelectorAll('[data-member-card]').forEach(btn => {
+        btn.addEventListener('click', () => openMoodModal(btn.dataset.memberCard));
+      }));
+    }
+
+    function openMoodModal(memberId) {
+      const m = state.members[memberId];
+      const mood = getMoodObj(m.mood);
+      const isMe = memberId === state.activeUser;
+      const modal = document.getElementById('mood-modal');
+      const box = document.getElementById('mood-modal-content');
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl overflow-hidden flex items-center justify-center text-white text-xl font-black" style="background:${m.color}">${renderAvatarContent(m, 'emoji-lg')}</div>
+            <div>
+              <h3 class="text-lg font-black text-[#201A19]">${escapeHtml(m.name)}</h3>
+              <p class="text-xs font-bold text-[#6E605B]">${appleEmoji(mood.emoji)} ${mood.label}${mood.dnd ? ' • الإشعارات مكتومة' : ''}</p>
+            </div>
+          </div>
+          <button id="close-mood-modal" class="w-8 h-8 rounded-full bg-white border border-[#E7DDD1] font-black text-[#6E605B]">×</button>
+        </div>
+        ${m.note ? `<div class="bg-white border border-[#E7DDD1] rounded-2xl p-3.5 text-sm font-medium text-[#201A19]">"${renderTextWithAppleEmojis(m.note)}"</div>` : ''}
+        ${isMe ? `
+          <div class="grid grid-cols-2 gap-2">
+            ${MOOD_OPTIONS.map(opt => `
+              <button data-set-mood="${opt.id}" class="py-2.5 px-3 rounded-2xl border text-xs font-extrabold transition ${m.mood === opt.id ? 'bg-[#7A1C32] text-white border-[#7A1C32]' : 'bg-white text-[#201A19] border-[#E7DDD1]'}">
+                ${appleEmoji(opt.emoji)} ${opt.label}
+              </button>
+            `).join('')}
+          </div>
+        ` : `
+          <button id="jump-to-dm-btn" class="w-full bg-[#7A1C32] text-white font-extrabold py-3 rounded-2xl text-sm shadow-sm hover:bg-[#5C1324] transition">
+            افتح الشات الخاص مع ${escapeHtml(m.name)} ${appleEmoji('💬')}
+          </button>
+        `}
+      `;
+      modal.classList.remove('hidden');
+      document.getElementById('close-mood-modal').addEventListener('click', () => modal.classList.add('hidden'));
+      const jumpBtn = document.getElementById('jump-to-dm-btn');
+      if (jumpBtn) {
+        jumpBtn.addEventListener('click', () => {
+          modal.classList.add('hidden');
+          state.activeTab = 'chat'; state.chatMode = 'dm'; state.activeDmPeer = memberId;
+          persistState(); renderAll();
+        });
+      }
+      box.querySelectorAll('[data-set-mood]').forEach(b => {
+        b.addEventListener('click', () => {
+          state.members[state.activeUser].mood = b.dataset.setMood;
+          persistState();
+          const opt = getMoodObj(b.dataset.setMood);
+          modal.classList.add('hidden'); renderMoodStrip(); renderProfile();
+          showToast(opt.dnd ? 'تم تفعيل وضع نايم وكتم الإشعارات 😴' : `تم تحديث مودك إلى ${opt.label} ${opt.emoji}`);
+        });
+      });
+    }
+
+    // ======== RENDER: CHAT ========
+    function renderChat() {
+      const grpBtn = document.getElementById('chat-mode-group');
+      const dmBtn = document.getElementById('chat-mode-dm');
+      const dmSelector = document.getElementById('dm-selector');
+
+      if (state.chatMode === 'group') {
+        grpBtn.className = 'flex-1 py-2 text-xs md:text-sm font-extrabold rounded-xl bg-white text-[#7A1C32] shadow-sm transition';
+        dmBtn.className = 'flex-1 py-2 text-xs md:text-sm font-extrabold rounded-xl text-[#6E605B] transition';
+        dmSelector.classList.add('hidden');
+      } else {
+        dmBtn.className = 'flex-1 py-2 text-xs md:text-sm font-extrabold rounded-xl bg-white text-[#7A1C32] shadow-sm transition';
+        grpBtn.className = 'flex-1 py-2 text-xs md:text-sm font-extrabold rounded-xl text-[#6E605B] transition';
+        dmSelector.classList.remove('hidden');
+
+        dmSelector.innerHTML = getOtherMembers().map(m => {
+          const active = m.id === state.activeDmPeer;
+          const streak = state.dmStreaks[dmKey(state.activeUser, m.id)] || 0;
+          return `
+            <button data-dm-peer="${m.id}" class="shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-extrabold transition ${active ? 'text-white shadow-sm' : 'bg-white text-[#201A19] border-[#E7DDD1]'}" style="${active ? `background:${m.color};border-color:${m.color}` : ''}">
+              <span>${escapeHtml(m.name)}</span>
+              <span class="opacity-90">${appleEmoji('🔥')}${streak}</span>
+            </button>
+          `;
+        }).join('');
+        dmSelector.querySelectorAll('[data-dm-peer]').forEach(btn => {
+          btn.addEventListener('click', () => { state.activeDmPeer = btn.dataset.dmPeer; replyTo = null; persistState(); renderChat(); });
+        });
+      }
+
+      const header = document.getElementById('thread-header');
+      const threadId = getCurrentThreadId();
+      if (state.chatMode === 'group') {
+        header.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <div class="flex -space-x-2 space-x-reverse">
+              ${Object.values(state.members).map(m => `<span class="w-7 h-7 rounded-full border-2 border-white overflow-hidden flex items-center justify-center text-white text-xs font-black" style="background:${m.color}">${renderAvatarContent(m, 'emoji-sm')}</span>`).join('')}
+            </div>
+            <div>
+              <div class="text-sm font-black text-[#201A19]">قروب شِلّتنا</div>
+              <div class="text-[11px] font-bold text-[#6E605B]">الأربعة مع بعض</div>
+            </div>
+          </div>
+          <span class="text-xs font-extrabold text-[#7A1C32] bg-[#F4E6E9] px-2.5 py-1 rounded-full">${appleEmoji('🔥')} ${state.globalStreak}</span>
+        `;
+      } else {
+        const peer = state.members[state.activeDmPeer];
+        const peerMood = getMoodObj(peer.mood);
+        const streak = state.dmStreaks[threadId] || 0;
+        header.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl overflow-hidden flex items-center justify-center text-white text-base font-black" style="background:${peer.color}">${renderAvatarContent(peer, 'emoji-sm')}</div>
+            <div>
+              <div class="text-sm font-black text-[#201A19]">محادثة خاصة مع ${escapeHtml(peer.name)}</div>
+              <div class="text-[11px] font-bold text-[#6E605B]">${appleEmoji(peerMood.emoji)} ${peerMood.label}${peerMood.dnd ? ' (مكتوم)' : ''}</div>
+            </div>
+          </div>
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-full text-white" style="background:${peer.color}">${appleEmoji('🔥')} ${streak}</span>
+        `;
+      }
+
+      const list = document.getElementById('messages-list');
+      const msgs = (state.messages[threadId] || []).filter(m => m.type !== 'reel');
+      if (msgs.length === 0) {
+        list.innerHTML = `
+          <div class="bg-[#FAF6F0] border border-dashed border-[#DFD3C3] rounded-3xl p-10 text-center space-y-2 my-4">
+            <div class="emoji-xl">${appleEmoji('💬')}</div>
+            <div class="text-sm font-extrabold text-[#201A19]">المحادثة فاضية حالياً</div>
+            <div class="text-xs font-medium text-[#6E605B]">اكتب أول رسالة أو أرسل ريل لتبدأ السالفة!</div>
+          </div>
+        `;
+      } else {
+        list.innerHTML = msgs.map(msg => {
+          const sender = state.members[msg.sender];
+          const isMe = msg.sender === state.activeUser;
+          const align = isMe ? 'items-start' : 'items-end';
+          const bubbleBg = isMe ? `background:${sender.color};color:#FFFFFF;` : 'background:#FFFFFF;color:#201A19;border:1px solid #E7DDD1;';
+          const reactionPills = Object.entries(msg.reactions || {})
+            .filter(([, users]) => users.length > 0)
+            .map(([em, users]) => {
+              const reacted = users.includes(state.activeUser);
+              return `<button data-react-msg="${msg.id}" data-emoji="${em}" class="px-2 py-0.5 rounded-full text-[11px] font-bold border shadow-sm transition ${reacted ? 'bg-[#F4E6E9] border-[#7A1C32] text-[#7A1C32]' : 'bg-white border-[#E7DDD1] text-[#201A19]'}">${appleEmoji(em)} ${users.length}</button>`;
+            }).join('');
+
+          let innerHtml = '';
+          if (msg.reply) {
+            innerHtml += `<div class="text-[11px] mb-1.5 px-2 py-1 rounded-xl ${isMe ? 'bg-white/15 text-white/90' : 'bg-[#FAF6F0] text-[#6E605B]'} border-r-2 border-current truncate">رداً على ${escapeHtml(msg.reply.author)}: ${renderTextWithAppleEmojis(msg.reply.text)}</div>`;
+          }
+
+          if (msg.type === 'text') {
+            innerHtml += `<p class="text-sm font-medium leading-relaxed">${renderTextWithAppleEmojis(msg.text)}</p>`;
+          } else if (msg.type === 'voice') {
+            const isPlaying = playingVoiceId === msg.id;
+            const bars = [10, 18, 12, 22, 16, 24, 14, 20, 12, 18, 9, 15, 21, 13];
+            innerHtml += `
+              <button data-play-voice="${msg.id}" class="flex items-center gap-2.5 min-w-[180px] ${isPlaying ? 'playing' : ''}">
+                <span class="w-8 h-8 rounded-full flex items-center justify-center ${isMe ? 'bg-white/20 text-white' : 'bg-[#7A1C32] text-white'} shrink-0 text-xs font-black">${isPlaying ? '❚❚' : '▶'}</span>
+                <span class="flex items-center gap-[3px] h-6 flex-1">${bars.map((h, i) => `<span class="wave-bar" style="height:${h}px;animation-delay:${i * 0.08}s"></span>`).join('')}</span>
+                <span class="text-xs font-bold opacity-85">${msg.duration}</span>
+              </button>
+            `;
+          } else if (msg.type === 'reel') {
+            const reel = state.reels.find(r => r.id === msg.reelId);
+            if (reel) {
+              innerHtml = `
+                <div class="polaroid polaroid-tilt-left w-[240px] text-[#201A19] cursor-pointer" data-open-reel="${reel.id}">
+                  <div class="relative rounded-xl overflow-hidden aspect-[4/3]">
+                    <img src="${reel.img}" alt="${escapeHtml(reel.title)}" class="w-full h-full object-cover" />
+                    <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                      <span class="w-10 h-10 rounded-full bg-white/90 text-[#7A1C32] flex items-center justify-center text-sm shadow">▶</span>
+                    </div>
+                    <span class="absolute bottom-2 left-2 bg-black/60 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">${reel.duration}</span>
+                  </div>
+                  <div class="pt-2 px-1 space-y-1">
+                    <div class="text-xs font-extrabold leading-snug">${renderTextWithAppleEmojis(reel.title)}</div>
+                    ${msg.caption ? `<div class="text-[11px] font-bold text-[#7A1C32] bg-[#F4E6E9] px-2 py-1 rounded-xl">"${renderTextWithAppleEmojis(msg.caption)}"</div>` : ''}
+                    <div class="text-[10px] font-bold text-[#6E605B]">${reel.source} • بدون رابط ${appleEmoji('✨')}</div>
+                  </div>
+                </div>
+              `;
+            }
+          }
+
+          const isReelBubble = msg.type === 'reel';
+          return `
+            <div class="flex flex-col ${align} gap-1">
+              <div class="flex items-center gap-1.5 text-[11px] font-bold text-[#6E605B] px-1">
+                <span style="color:${sender.color}">${isMe ? 'أنت' : escapeHtml(sender.name)}</span>
+                <span>•</span><span>${msg.time}</span>
+              </div>
+              <div class="${isReelBubble ? '' : 'rounded-3xl px-4 py-2.5 shadow-sm max-w-[85%]'}" style="${isReelBubble ? '' : bubbleBg}">${innerHtml}</div>
+              <div class="flex items-center gap-1.5 flex-wrap px-1">
+                ${reactionPills}
+                <button data-quick-react="${msg.id}" title="ريأكشن" class="w-6 h-6 rounded-full bg-white border border-[#E7DDD1] text-xs flex items-center justify-center hover:border-[#7A1C32] transition">${appleEmoji('😊')}</button>
+                <button data-reply-msg="${msg.id}" title="رد" class="text-[11px] font-bold text-[#6E605B] bg-white border border-[#E7DDD1] px-2 py-0.5 rounded-full hover:border-[#7A1C32] transition">رد</button>
+                <button data-save-msg="${msg.id}" title="حفظ في أرشيف القفشات" class="text-[11px] font-bold px-2 py-0.5 rounded-full border transition ${msg.saved ? 'bg-[#F4E6E9] border-[#7A1C32] text-[#7A1C32]' : 'bg-white border-[#E7DDD1] text-[#6E605B] hover:border-[#7A1C32]'}">${appleEmoji('📌')}</button>
+                <button data-delete-msg="${msg.id}" title="حذف نهائي بدون أثر" class="text-[11px] font-bold px-2 py-0.5 rounded-full border bg-white border-[#E7DDD1] text-[#7A1C32] hover:bg-[#F4E6E9] transition">${appleEmoji('🗑️')}</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const rBanner = document.getElementById('reply-banner');
+      if (replyTo) {
+        rBanner.classList.remove('hidden');
+        document.getElementById('reply-author').textContent = replyTo.author;
+        document.getElementById('reply-text').textContent = replyTo.text;
+      } else rBanner.classList.add('hidden');
+
+      list.querySelectorAll('[data-react-msg]').forEach(btn => btn.addEventListener('click', () => toggleMsgReaction(btn.dataset.reactMsg, btn.dataset.emoji)));
+      list.querySelectorAll('[data-quick-react]').forEach(btn => btn.addEventListener('click', () => openEmojiPickerModal(btn.dataset.quickReact)));
+      list.querySelectorAll('[data-reply-msg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const msg = msgs.find(m => m.id === btn.dataset.replyMsg);
+          if (!msg) return;
+          replyTo = { author: state.members[msg.sender].name, text: msg.type === 'text' ? msg.text : msg.type === 'voice' ? 'رسالة صوتية' : 'ريل' };
+          renderChat(); document.getElementById('chat-input').focus();
+        });
+      });
+      list.querySelectorAll('[data-save-msg]').forEach(btn => btn.addEventListener('click', () => toggleSaveMessage(btn.dataset.saveMsg)));
+      list.querySelectorAll('[data-delete-msg]').forEach(btn => btn.addEventListener('click', () => deleteMessageSilently(btn.dataset.deleteMsg)));
+      list.querySelectorAll('[data-play-voice]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.playVoice;
+          clearTimeout(voiceTimer);
+          if (playingVoiceId === id) playingVoiceId = null;
+          else { playingVoiceId = id; showToast('جاري تشغيل الصوتية... 🎙️'); voiceTimer = setTimeout(() => { playingVoiceId = null; renderChat(); }, 3000); }
+          renderChat();
+        });
+      });
+      list.querySelectorAll('[data-open-reel]').forEach(card => card.addEventListener('click', () => { state.activeTab = 'reels'; renderAll(); }));
+    }
+
+    function deleteMessageSilently(msgId) {
+      const tid = getCurrentThreadId();
+      state.messages[tid] = (state.messages[tid] || []).filter(m => m.id !== msgId);
+      state.archive = state.archive.filter(a => a.msgId !== msgId);
+      if (playingVoiceId === msgId) playingVoiceId = null;
+      persistState(); renderChat(); renderHub();
+      showToast('تم حذف الرسالة نهائياً بدون أثر ✨');
+    }
+
+    function toggleMsgReaction(msgId, emoji) {
+      const msgs = state.messages[getCurrentThreadId()] || [];
+      const msg = msgs.find(m => m.id === msgId);
+      if (!msg) return;
+      msg.reactions = msg.reactions || {};
+      const list = msg.reactions[emoji] || [];
+      msg.reactions[emoji] = list.includes(state.activeUser) ? list.filter(u => u !== state.activeUser) : [...list, state.activeUser];
+      persistState(); renderChat();
+    }
+
+    function openEmojiPickerModal(msgId) {
+      const modal = document.getElementById('mood-modal');
+      const box = document.getElementById('mood-modal-content');
+      box.innerHTML = `
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-black">اختر ريأكشن آيفون ${appleEmoji('😊')}</h3>
+          <button id="close-emoji-modal" class="w-8 h-8 rounded-full bg-white border border-[#E7DDD1] font-black text-[#6E605B]">×</button>
+        </div>
+        <div class="flex items-center justify-around bg-white border border-[#E7DDD1] rounded-3xl p-4">
+          ${QUICK_EMOJIS.map(em => `<button data-pick-em="${em}" class="emoji-lg hover:scale-125 active:scale-95 transition">${appleEmoji(em)}</button>`).join('')}
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      document.getElementById('close-emoji-modal').addEventListener('click', () => modal.classList.add('hidden'));
+      box.querySelectorAll('[data-pick-em]').forEach(b => b.addEventListener('click', () => { toggleMsgReaction(msgId, b.dataset.pickEm); modal.classList.add('hidden'); }));
+    }
+
+    function toggleSaveMessage(msgId) {
+      const msgs = state.messages[getCurrentThreadId()] || [];
+      const msg = msgs.find(m => m.id === msgId);
+      if (!msg) return;
+      msg.saved = !msg.saved;
+      const text = msg.type === 'text' ? msg.text : msg.type === 'voice' ? 'رسالة صوتية مميزة' : 'ريل محفوظ من الشات';
+      if (msg.saved) {
+        state.archive.unshift({ id: 'arch-' + Date.now(), msgId: msg.id, author: msg.sender, text, date: 'الآن' });
+        showToast('انحفظت في أرشيف القفشات 📌');
+      } else {
+        state.archive = state.archive.filter(a => a.msgId !== msg.id);
+        showToast('تمت إزالتها من الأرشيف');
+      }
+      persistState(); renderChat(); renderHub();
+    }
+
+    // ======== RENDER: REELS ========
+    function renderReels() {
+      const catsEl = document.getElementById('reels-categories');
+      catsEl.innerHTML = REEL_CATEGORIES.map(c => {
+        const active = c === state.reelCategory;
+        return `<button data-cat="${c}" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition ${active ? 'bg-[#7A1C32] text-white border-[#7A1C32]' : 'bg-white text-[#201A19] border-[#E7DDD1]'}">${c}</button>`;
+      }).join('');
+      catsEl.querySelectorAll('[data-cat]').forEach(btn => btn.addEventListener('click', () => { state.reelCategory = btn.dataset.cat; renderReels(); }));
+
+      const topReel = [...state.reels].sort((a, b) => countReelReactions(b) - countReelReactions(a))[0];
+      const hof = document.getElementById('hall-of-fame-box');
+      if (topReel && countReelReactions(topReel) > 0) {
+        hof.innerHTML = `
+          <div class="bg-[#F4E6E9] border border-[#DFC0C7] rounded-3xl p-3.5 flex items-center gap-3">
+            <img src="${topReel.img}" alt="" class="w-14 h-14 rounded-2xl object-cover border border-white shadow-sm shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="text-[11px] font-black text-[#7A1C32]">${appleEmoji('👑')} لوحة الشرف الشهرية</div>
+              <div class="text-xs font-extrabold text-[#201A19] truncate">${renderTextWithAppleEmojis(topReel.title)}</div>
+              <div class="text-[11px] font-bold text-[#6E605B]">${countReelReactions(topReel)} تفاعل من الشلّة</div>
+            </div>
+          </div>
+        `;
+      } else hof.innerHTML = '';
+
+      const q = reelSearch.trim().toLowerCase();
+      const filtered = state.reels.filter(r => {
+        const targets = Array.isArray(r.targets) ? r.targets : ['group'];
+        const canSee = targets.includes('group') || r.sender === state.activeUser || targets.includes(state.activeUser);
+        const catOk = state.reelCategory === 'الكل' || r.category === state.reelCategory;
+        const searchOk = !q || r.title.toLowerCase().includes(q) || r.category.toLowerCase().includes(q) || (r.caption || '').toLowerCase().includes(q);
+        return canSee && catOk && searchOk;
+      });
+
+      const feed = document.getElementById('reels-feed');
+      if (filtered.length === 0) {
+        feed.innerHTML = `
+          <div class="md:col-span-2 bg-white border border-dashed border-[#DFD3C3] rounded-3xl p-10 text-center space-y-2">
+            <div class="emoji-xl">${appleEmoji('🎬')}</div>
+            <div class="text-sm font-extrabold text-[#201A19]">مكتبة الريلز فاضية حالياً</div>
+            <div class="text-xs font-medium text-[#6E605B]">اضغط «جرّب المشاركة الآن» لإرسال أول ريل للشلّة!</div>
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = filtered.map((r, idx) => {
+        const sender = state.members[r.sender];
+        const tilt = idx % 2 === 0 ? 'polaroid-tilt-left' : 'polaroid-tilt-right';
+        const showIdentity = !r.anonymous || r.revealed;
+        const myVote = r.votes[state.activeUser];
+
+        return `
+          <div class="polaroid ${tilt} space-y-3">
+            <div class="relative rounded-xl overflow-hidden aspect-[4/3]">
+              <img src="${r.img}" alt="${escapeHtml(r.title)}" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15 flex items-center justify-center">
+                <button data-fake-play="${r.id}" class="w-12 h-12 rounded-full bg-white/92 text-[#7A1C32] flex items-center justify-center text-lg shadow-lg active:scale-90 transition">▶</button>
+              </div>
+              <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
+                <span class="bg-white/90 text-[#201A19] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm">${r.category}</span>
+                ${r.anonymous && !r.revealed ? `<span class="bg-[#7A1C32] text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm">${appleEmoji('🕵️')} ريل سري</span>` : ''}
+              </div>
+              <span class="absolute bottom-2.5 left-2.5 bg-black/60 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">${r.duration}</span>
+            </div>
+
+            <div class="px-1 space-y-2.5">
+              <div>
+                <h4 class="text-sm font-extrabold text-[#201A19] leading-snug">${renderTextWithAppleEmojis(r.title)}</h4>
+                ${r.caption ? `<div class="mt-1 text-[11px] font-bold text-[#7A1C32] bg-[#F4E6E9] px-2.5 py-1 rounded-xl inline-block">"${renderTextWithAppleEmojis(r.caption)}"</div>` : ''}
+                <div class="mt-1 flex items-center gap-1 flex-wrap">
+                  ${(Array.isArray(r.targets) ? r.targets : ['group']).map(t => t === 'group'
+                    ? `<span class="text-[10px] font-bold bg-[#EFE7DC] text-[#201A19] px-2 py-0.5 rounded-full">للقروب</span>`
+                    : `<span class="text-[10px] font-bold text-white px-2 py-0.5 rounded-full" style="background:${state.members[t]?.color || '#7A1C32'}">خاص: ${escapeHtml(state.members[t]?.name || '')}</span>`
+                  ).join('')}
+                </div>
+                <p class="text-[11px] font-bold text-[#6E605B] mt-1">
+                  ${showIdentity
+                    ? `<span style="color:${sender.color}">● ${escapeHtml(sender.name)}</span> • ${r.source} • ${r.time}`
+                    : `<span class="text-[#7A1C32]">● مرسل مجهول</span> • ${r.time}`
+                  }
+                </p>
+              </div>
+
+              ${!showIdentity ? `
+                <div class="bg-[#FAF6F0] border border-[#E7DDD1] rounded-2xl p-3 space-y-2">
+                  <div class="text-xs font-extrabold text-[#7A1C32]">خمّن مين بعث هالريل السري؟ ${appleEmoji('🕵️')}</div>
+                  <div class="grid grid-cols-4 gap-1.5">
+                    ${Object.values(state.members).map(m => `
+                      <button data-vote-reel="${r.id}" data-vote-member="${m.id}" class="py-1.5 rounded-xl text-[11px] font-extrabold border transition ${myVote === m.id ? 'text-white border-transparent' : 'bg-white text-[#201A19] border-[#E7DDD1]'}" style="${myVote === m.id ? `background:${m.color}` : ''}">${escapeHtml(m.name)}</button>
+                    `).join('')}
+                  </div>
+                  ${myVote ? `<button data-reveal-reel="${r.id}" class="w-full py-1.5 rounded-xl bg-[#7A1C32] text-white text-xs font-extrabold transition">اكشف صاحب الريل ${appleEmoji('✨')}</button>` : ''}
+                </div>
+              ` : ''}
+
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${['😂', '🔥', '❤️', '☕'].map(em => {
+                  const arr = r.reactions[em] || [];
+                  const active = arr.includes(state.activeUser);
+                  return `<button data-react-reel="${r.id}" data-emoji="${em}" class="px-2.5 py-1 rounded-full text-xs font-extrabold border transition ${active ? 'bg-[#F4E6E9] border-[#7A1C32] text-[#7A1C32]' : 'bg-[#FAF6F0] border-[#E7DDD1] text-[#201A19]'}">${appleEmoji(em)} ${arr.length}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      feed.querySelectorAll('[data-fake-play]').forEach(b => b.addEventListener('click', () => showToast('تشغيل الريل المدمج (في النسخة المستضافة يشتغل مباشرة!) 🎬')));
+      feed.querySelectorAll('[data-react-reel]').forEach(b => {
+        b.addEventListener('click', () => {
+          const r = state.reels.find(x => x.id === b.dataset.reactReel);
+          if (!r) return;
+          const em = b.dataset.emoji;
+          const arr = r.reactions[em] || [];
+          r.reactions[em] = arr.includes(state.activeUser) ? arr.filter(u => u !== state.activeUser) : [...arr, state.activeUser];
+          persistState(); renderReels(); renderHub();
+        });
+      });
+      feed.querySelectorAll('[data-vote-reel]').forEach(b => {
+        b.addEventListener('click', () => {
+          const r = state.reels.find(x => x.id === b.dataset.voteReel);
+          if (!r) return;
+          r.votes[state.activeUser] = b.dataset.voteMember;
+          persistState(); renderReels();
+        });
+      });
+      feed.querySelectorAll('[data-reveal-reel]').forEach(b => {
+        b.addEventListener('click', () => {
+          const r = state.reels.find(x => x.id === b.dataset.revealReel);
+          if (!r) return;
+          r.revealed = true; persistState();
+          const realName = state.members[r.sender].name;
+          const guessed = r.votes[state.activeUser] === r.sender;
+          showToast(guessed ? `صح عليك! اللي بعثه هو ${realName} 🎉` : `طلعت غلط! اللي بعثه هو ${realName} 😂`);
+          renderReels();
+        });
+      });
+    }
+
+    // ======== RENDER: HUB ========
+    function renderHub() {
+      const scores = Object.values(state.members).map(m => {
+        const msgCount = Object.values(state.messages).flat().filter(x => x.sender === m.id).length;
+        const reelCount = state.reels.filter(x => x.sender === m.id).length;
+        const reactGiven = state.reels.reduce((acc, r) => acc + Object.values(r.reactions || {}).filter(a => a.includes(m.id)).length, 0);
+        return { m, total: msgCount * 10 + reelCount * 25 + reactGiven * 5 };
+      }).sort((a, b) => b.total - a.total);
+      const maxScore = Math.max(...scores.map(s => s.total), 1);
+
+      document.getElementById('recap-bars').innerHTML = scores.map((s, idx) => {
+        const pct = s.total === 0 ? 4 : Math.max(12, Math.round((s.total / maxScore) * 100));
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs font-extrabold">
+              <span class="flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-md overflow-hidden text-white text-[10px] flex items-center justify-center" style="background:${s.m.color}">${renderAvatarContent(s.m, 'emoji-sm')}</span>
+                <span>${escapeHtml(s.m.name)}</span>
+                ${idx === 0 && s.total > 0 ? appleEmoji('👑') : ''}
+              </span>
+              <span class="text-[#6E605B]">${s.total} نقطة</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-[#FAF6F0] overflow-hidden border border-[#E7DDD1]">
+              <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%;background:${s.m.color}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('archive-count').textContent = `${state.archive.length} محفوظة`;
+      const archList = document.getElementById('archive-list');
+      if (state.archive.length === 0) {
+        archList.innerHTML = `<div class="text-xs font-bold text-[#6E605B] text-center py-6">لا توجد قفشات محفوظة بعد — اضغط ${appleEmoji('📌')} جنب أي رسالة بالشات لتحفظها هنا!</div>`;
+      } else {
+        archList.innerHTML = state.archive.map(item => {
+          const author = state.members[item.author] || state.members.rashed;
+          return `
+            <div class="rounded-2xl p-3 border-r-4 bg-[#FAF6F0] border border-[#E7DDD1] space-y-1" style="border-right-color:${author.color}">
+              <p class="text-xs font-bold text-[#201A19] leading-relaxed">"${renderTextWithAppleEmojis(item.text)}"</p>
+              <div class="text-[11px] font-bold text-[#6E605B]">— ${escapeHtml(author.name)} • ${item.date}</div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // ======== RENDER: PROFILE & SETTINGS ========
+    function renderProfile() {
+      const me = state.members[state.activeUser];
+      const mood = getMoodObj(me.mood);
+      document.getElementById('profile-hero').innerHTML = `
+        <div class="relative mx-auto w-24 h-24 rounded-3xl overflow-hidden flex items-center justify-center text-white text-3xl font-black shadow-md border-2 border-white" style="background:${me.color}">
+          <div class="washi-tape washi-top-right"></div>
+          ${renderAvatarContent(me, 'emoji-xl')}
+        </div>
+        <div>
+          <h2 class="text-2xl font-black text-[#201A19]">${escapeHtml(me.name)}</h2>
+          <p class="text-xs font-bold text-[#6E605B]">${appleEmoji(mood.emoji)} ${mood.label}${mood.dnd ? ' • وضع ممنوع الإزعاج مفعل' : ''}</p>
+        </div>
+      `;
+      document.getElementById('settings-name-input').value = me.name;
+      document.getElementById('profile-note-input').value = me.note;
+
+      const aeGrid = document.getElementById('avatar-emoji-grid');
+      aeGrid.innerHTML = AVATAR_EMOJIS.map(em => {
+        const active = me.avatarType === 'emoji' && me.avatarVal === em;
+        return `<button data-av-em="${em}" class="h-10 rounded-xl border flex items-center justify-center transition hover:scale-105 ${active ? 'bg-[#F4E6E9] border-[#7A1C32] shadow-sm' : 'bg-[#FAF6F0] border-[#E7DDD1]'}">${appleEmoji(em)}</button>`;
+      }).join('');
+      aeGrid.querySelectorAll('[data-av-em]').forEach(b => b.addEventListener('click', () => {
+        me.avatarType = 'emoji'; me.avatarVal = b.dataset.avEm;
+        persistState(); renderAll(); showToast('تم تغيير الأفاتار الخاص بك! ✨');
+      }));
+
+      const cGrid = document.getElementById('settings-color-grid');
+      cGrid.innerHTML = COLOR_SWATCHES.map(col => {
+        const active = me.color.toLowerCase() === col.toLowerCase();
+        return `<button data-pick-col="${col}" class="w-9 h-9 rounded-full border-2 transition ${active ? 'scale-110 ring-2 ring-offset-2 ring-[#201A19] border-white' : 'border-white shadow-sm'}" style="background:${col}"></button>`;
+      }).join('');
+      cGrid.querySelectorAll('[data-pick-col]').forEach(b => b.addEventListener('click', () => {
+        me.color = b.dataset.pickCol; persistState(); renderAll(); showToast('تم تحديث لون هويتك ✅');
+      }));
+
+      const moodGrid = document.getElementById('profile-mood-grid');
+      moodGrid.innerHTML = MOOD_OPTIONS.map(opt => `
+        <button data-pmood="${opt.id}" class="py-2.5 px-3 rounded-2xl border text-xs font-extrabold transition ${me.mood === opt.id ? 'bg-[#7A1C32] text-white border-[#7A1C32]' : 'bg-[#FAF6F0] text-[#201A19] border-[#E7DDD1]'}">
+          ${appleEmoji(opt.emoji)} ${opt.label}
+        </button>
+      `).join('');
+      moodGrid.querySelectorAll('[data-pmood]').forEach(b => b.addEventListener('click', () => {
+        me.mood = b.dataset.pmood; persistState(); renderMoodStrip(); renderProfile();
+        showToast(getMoodObj(me.mood).dnd ? 'تم تفعيل وضع نايم وكتم الإشعارات 😴' : 'تم تحديث حالتك!');
+      }));
+
+
+    }
+
+    function syncTabs() {
+      ['chat', 'reels', 'hub', 'profile'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', state.activeTab !== t);
+      });
+      document.querySelectorAll('.nav-btn, .side-nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+      });
+    }
+
+    function renderAll() {
+      document.getElementById('hint-code').textContent = state.secretCode;
+      syncTabs(); renderMoodStrip(); renderChat(); renderReels(); renderHub(); renderProfile();
+    }
+
+    // ======== WIRE EVENTS ========
+    hydrateStaticEmojis();
+    renderEmojiDrawer();
+    document.getElementById('hint-code').textContent = state.secretCode;
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const sharedUrl = params.get('share') || params.get('url') || params.get('text');
+      if (sharedUrl) pendingIncomingShare = { fromUrl: true, title: params.get('title') || '' };
+    } catch (_) {}
+
+    document.getElementById('lock-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('secret-input');
+      const err = document.getElementById('lock-error');
+      if (input.value.trim() === state.secretCode) {
+        err.classList.add('hidden'); input.value = '';
+        document.getElementById('lock-screen').classList.add('hidden');
+        document.getElementById('picker-screen').classList.remove('hidden');
+        renderPicker();
+      } else {
+        err.classList.remove('hidden');
+        input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake');
+      }
+    });
+
+    function lockApp() {
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('picker-screen').classList.add('hidden');
+      document.getElementById('lock-screen').classList.remove('hidden');
+      showToast('تم قفل التطبيق 🔒');
+    }
+
+    ['back-to-lock-btn', 'mobile-lock-btn', 'desktop-lock-btn', 'profile-lock-btn'].forEach(id => {
+      document.getElementById(id).addEventListener('click', lockApp);
+    });
+
+    document.querySelectorAll('.nav-btn, .side-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        persistState(); syncTabs(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    document.getElementById('chat-mode-group').addEventListener('click', () => { state.chatMode = 'group'; replyTo = null; persistState(); renderChat(); });
+    document.getElementById('chat-mode-dm').addEventListener('click', () => { state.chatMode = 'dm'; replyTo = null; persistState(); renderChat(); });
+    document.getElementById('cancel-reply-btn').addEventListener('click', () => { replyTo = null; renderChat(); });
+
+    const emojiDrawer = document.getElementById('composer-emoji-drawer');
+    document.getElementById('composer-emoji-btn').addEventListener('click', () => {
+      emojiDrawer.classList.toggle('hidden');
+      if (!emojiDrawer.classList.contains('hidden')) renderEmojiDrawer();
+    });
+    document.getElementById('close-emoji-drawer').addEventListener('click', () => emojiDrawer.classList.add('hidden'));
+
+    document.getElementById('chat-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const txt = input.value.trim();
+      if (!txt) return;
+      const tid = getCurrentThreadId();
+      if (!state.messages[tid]) state.messages[tid] = [];
+      state.messages[tid].push({
+        id: 'm-' + Date.now(), sender: state.activeUser, type: 'text',
+        text: txt, time: 'الآن', reply: replyTo, reactions: {}, saved: false
+      });
+      if (state.chatMode === 'group') state.globalStreak = Math.max(1, state.globalStreak);
+      else state.dmStreaks[tid] = Math.max(1, state.dmStreaks[tid] || 0);
+      input.value = ''; replyTo = null; emojiDrawer.classList.add('hidden');
+      persistState(); renderMoodStrip(); renderChat(); renderHub();
+    });
+
+    document.getElementById('composer-voice-btn').addEventListener('click', () => {
+      const tid = getCurrentThreadId();
+      if (!state.messages[tid]) state.messages[tid] = [];
+      const dur = `0:${String(12 + Math.floor(Math.random() * 28)).padStart(2, '0')}`;
+      state.messages[tid].push({
+        id: 'v-' + Date.now(), sender: state.activeUser, type: 'voice',
+        duration: dur, time: 'الآن', reactions: {}, saved: false
+      });
+      if (state.chatMode === 'group') state.globalStreak = Math.max(1, state.globalStreak);
+      persistState(); renderMoodStrip(); renderChat(); renderHub();
+      showToast('تم إرسال رسالة صوتية سريعة 🎙️');
+    });
+
+    ['mobile-ig-share-btn', 'desktop-ig-share-btn', 'reels-ig-sim-btn', 'composer-reel-btn'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => openShareTargetFlow());
+    });
+    document.getElementById('close-share-target-1').addEventListener('click', () => document.getElementById('share-target-modal').classList.add('hidden'));
+    document.getElementById('close-share-target-2').addEventListener('click', () => document.getElementById('share-target-modal').classList.add('hidden'));
+    document.getElementById('choose-shillatna-app').addEventListener('click', () => {
+      document.getElementById('ig-step-1').classList.add('hidden');
+      document.getElementById('ig-step-2').classList.remove('hidden');
+    });
+    document.getElementById('ig-with-msg-toggle').addEventListener('change', (e) => {
+      document.getElementById('ig-msg-input').classList.toggle('hidden', !e.target.checked);
+    });
+
+    document.getElementById('ig-step-2').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('ig-reel-title-input').value.trim();
+      const withMsg = document.getElementById('ig-with-msg-toggle').checked;
+      const caption = withMsg ? document.getElementById('ig-msg-input').value.trim() : '';
+      const category = document.getElementById('ig-cat-input').value;
+      const anon = document.getElementById('ig-anon-input').checked;
+      if (!title || shareRecipients.length === 0) return;
+
+      const newId = 'r-' + Date.now();
+      const targets = [...shareRecipients];
+      state.reels.unshift({
+        id: newId, sender: state.activeUser, title, caption, category, targets,
+        source: (pendingIncomingShare && pendingIncomingShare.source) || 'Instagram Reel',
+        duration: '0:21',
+        img: (pendingIncomingShare && pendingIncomingShare.img) || IMG_HANGOUT,
+        anonymous: anon, revealed: !anon, votes: {}, time: 'الآن', reactions: {}
+      });
+
+      // Keep Reels STRICTLY inside Reels Vault (never clutter Chat!)
+      if (targets.includes('group')) state.globalStreak = Math.max(1, state.globalStreak);
+      targets.filter(t => t !== 'group').forEach(dest => {
+        const tid = dmKey(state.activeUser, dest);
+        state.dmStreaks[tid] = Math.max(1, state.dmStreaks[tid] || 0);
+      });
+
+      state.activeTab = 'reels';
+      document.getElementById('ig-msg-input').value = '';
+      document.getElementById('ig-anon-input').checked = false;
+      document.getElementById('share-target-modal').classList.add('hidden');
+      pendingIncomingShare = null;
+      persistState(); renderAll();
+      const label = targets.length === 1 ? (targets[0] === 'group' ? 'قروب شِلّتنا' : 'خاص ' + state.members[targets[0]].name) : `${targets.length} وجهات`;
+      showToast(`تم حفظ الريل في مكتبة الريلز (${label}) بدون ما يظهر بالدردشة 🎬`);
+    });
+
+    document.getElementById('reels-search').addEventListener('input', (e) => { reelSearch = e.target.value; renderReels(); });
+
+    document.querySelectorAll('.game-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.gameMode = btn.dataset.game; state.currentGameIdx = 0;
+        document.querySelectorAll('.game-mode-btn').forEach(b => {
+          b.className = b === btn
+            ? 'game-mode-btn bg-white text-[#7A1C32] px-2.5 py-1 rounded-full'
+            : 'game-mode-btn bg-white/15 text-white px-2.5 py-1 rounded-full';
+        });
+        document.getElementById('game-question-box').innerHTML = renderTextWithAppleEmojis(GAME_QUESTIONS[state.gameMode][0]);
+      });
+    });
+    document.getElementById('next-game-btn').addEventListener('click', () => {
+      const pool = GAME_QUESTIONS[state.gameMode];
+      state.currentGameIdx = (state.currentGameIdx + 1) % pool.length;
+      document.getElementById('game-question-box').innerHTML = renderTextWithAppleEmojis(pool[state.currentGameIdx]);
+    });
+
+    document.getElementById('save-name-btn').addEventListener('click', () => {
+      const val = document.getElementById('settings-name-input').value.trim();
+      if (!val) return showToast('اكتب اسمك أولاً 👀');
+      state.members[state.activeUser].name = val;
+      persistState(); renderAll(); showToast(`تم تغيير اسمك إلى ${val} ✅`);
+    });
+    document.getElementById('reset-avatar-btn').addEventListener('click', () => {
+      const me = state.members[state.activeUser];
+      me.avatarType = 'initial'; me.avatarVal = '';
+      persistState(); renderAll(); showToast('رجعنا الأفاتار للحرف الأول ✨');
+    });
+    document.getElementById('avatar-file-input').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const me = state.members[state.activeUser];
+        me.avatarType = 'photo'; me.avatarVal = reader.result;
+        persistState(); renderAll(); showToast('تم رفع صورتك الجديدة بنجاح! 🖼️');
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById('save-note-btn').addEventListener('click', () => {
+      state.members[state.activeUser].note = document.getElementById('profile-note-input').value.trim();
+      persistState(); renderMoodStrip(); showToast('تم تحديث ملاحظتك فوق صورتك ✅');
+    });
+    document.getElementById('save-code-btn').addEventListener('click', () => {
+      const val = document.getElementById('settings-code-input').value.trim();
+      if (val.length < 4) return showToast('خلي الرمز 4 أحرف على الأقل 🔐');
+      state.secretCode = val; document.getElementById('hint-code').textContent = val;
+      document.getElementById('settings-code-input').value = '';
+      persistState(); showToast('تم تحديث رمز الدخول السري ✅');
+    });
+    document.getElementById('clear-all-data-btn').addEventListener('click', () => {
+      Object.keys(state.messages).forEach(k => state.messages[k] = []);
+      state.reels = []; state.archive = []; state.globalStreak = 0;
+      Object.keys(state.dmStreaks).forEach(k => state.dmStreaks[k] = 0);
+      persistState(); renderAll();
+      showToast('تم تصفير جميع المحادثات والريلز والأرشيف ✨');
+    });
+
+    document.getElementById('close-account-pin-modal').addEventListener('click', () => {
+      document.getElementById('account-pin-modal').classList.add('hidden');
+      pendingLoginMemberId = null;
+    });
+    document.getElementById('account-pin-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!pendingLoginMemberId) return;
+      const m = state.members[pendingLoginMemberId];
+      const inp = document.getElementById('account-pin-input');
+      const err = document.getElementById('account-pin-error');
+      if (inp.value.trim() === String(m.pin)) {
+        err.classList.add('hidden');
+        state.activeUser = pendingLoginMemberId;
+        state.activeDmPeer = getOtherMembers()[0].id;
+        pendingLoginMemberId = null;
+        persistState();
+        document.getElementById('account-pin-modal').classList.add('hidden');
+        document.getElementById('picker-screen').classList.add('hidden');
+        document.getElementById('main-app').classList.remove('hidden');
+        renderAll();
+        showToast(`أهلاً يا ${state.members[state.activeUser].name}! 👋`);
+        if (pendingIncomingShare && pendingIncomingShare.fromUrl) {
+          openShareTargetFlow({ title: pendingIncomingShare.title, skipStep1: true });
+        }
+      } else {
+        err.classList.remove('hidden');
+        inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake');
+      }
+    });
+
+    document.getElementById('save-my-pin-btn').addEventListener('click', () => {
+      const val = document.getElementById('settings-my-pin-input').value.trim();
+      if (val.length < 4) return showToast('خلي رمزك الشخصي 4 خانات على الأقل 🔑');
+      state.members[state.activeUser].pin = val;
+      document.getElementById('settings-my-pin-input').value = '';
+      persistState();
+      showToast('تم تغيير الرمز الشخصي لحسابك بنجاح ✅');
+    });
+
+    ['share-target-modal', 'mood-modal', 'account-pin-modal'].forEach(id => {
+      const m = document.getElementById(id);
+      m.addEventListener('click', (e) => { if (e.target === m) m.classList.add('hidden'); });
+    });
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Real Web Share Target receiver (from Instagram / TikTok / YouTube Share menu)
+    (function handleIncomingShare() {
+      const params = new URLSearchParams(window.location.search);
+      const rawUrl = params.get('url') || params.get('share_url') || '';
+      const rawText = params.get('text') || '';
+      const rawTitle = params.get('title') || '';
+      const urlMatch = (rawUrl + ' ' + rawText).match(/https?:\/\/[^\s]+/i);
+      const detectedUrl = urlMatch ? urlMatch[0] : '';
+      if (!detectedUrl) return;
+
+      try {
+        sessionStorage.setItem('shillatna_pending_share', JSON.stringify({
+          url: detectedUrl,
+          title: rawTitle || rawText.replace(detectedUrl, '').trim().slice(0, 80) || 'ريل مشترك من التطبيق'
+        }));
+      } catch (e) {}
+
+      // Clean URL bar after capturing share params
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+
+      const tryOpenShare = () => {
+        const raw = sessionStorage.getItem('shillatna_pending_share');
+        if (!raw) return;
+        const appShell = document.getElementById('app-shell');
+        if (!appShell || appShell.classList.contains('hidden')) {
+          setTimeout(tryOpenShare, 500);
+          return;
+        }
+        const data = JSON.parse(raw);
+        sessionStorage.removeItem('shillatna_pending_share');
+
+        // Fill existing share/add-reel modal inputs cleanly
+        const urlInput = document.getElementById('ig-url-input') || document.getElementById('reel-url-input');
+        const titleInput = document.getElementById('ig-title-input') || document.getElementById('reel-title-input');
+        if (typeof openIgShareModal === 'function') openIgShareModal();
+        else if (typeof openAddReelModal === 'function') openAddReelModal();
+
+        setTimeout(() => {
+          if (urlInput) urlInput.value = data.url;
+          if (titleInput) titleInput.value = data.title;
+          const step1 = document.getElementById('ig-step-1');
+          const step2 = document.getElementById('ig-step-2');
+          if (step1 && step2) {
+            step1.classList.add('hidden');
+            step2.classList.remove('hidden');
+          }
+          if (typeof showToast === 'function') showToast('وصل رابط الريل! اختار لمين تبعته 🎬');
+        }, 120);
+      };
+
+      setTimeout(tryOpenShare, 600);
+    })();
+  </script>
+</body>
+</html>
